@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nova Support Assistant</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main class="chat">
+    <header class="chat-head">
+      <div>
+        <h1>Nova Support</h1>
+        <p class="status"><span class="dot"></span>Assistant online</p>
+      </div>
+      <button id="reset" type="button">New conversation</button>
+    </header>
+
+    <section id="messages" class="messages" aria-live="polite"></section>
+
+    <form id="form" class="composer" autocomplete="off">
+      <input id="input" type="text" placeholder="Describe your issue or question" maxlength="2000" aria-label="Message">
+      <button id="send" type="submit">Send</button>
+    </form>
+  </main>
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

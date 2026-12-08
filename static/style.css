@@ -1,0 +1,32 @@
+:root{
+  --bg:#eef2f1; --panel:#ffffff; --ink:#16231f; --muted:#5d6d68;
+  --brand:#0f6b5a; --brand-ink:#ffffff; --user:#0f6b5a; --bot:#e6eeeb;
+  --err-bg:#fbe9e7; --err-ink:#8a2a1c; --line:#d5dfdc;
+}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:flex;justify-content:center;align-items:center;
+  background:var(--bg);color:var(--ink);font-family:"Segoe UI",system-ui,sans-serif}
+.chat{width:min(720px,100%);height:min(88vh,780px);background:var(--panel);
+  border:1px solid var(--line);border-radius:14px;display:flex;flex-direction:column;overflow:hidden}
+.chat-head{display:flex;justify-content:space-between;align-items:center;
+  padding:16px 20px;border-bottom:1px solid var(--line)}
+.chat-head h1{margin:0;font-size:1.15rem}
+.status{margin:2px 0 0;font-size:.82rem;color:var(--muted);display:flex;align-items:center;gap:6px}
+.dot{width:8px;height:8px;border-radius:50%;background:#2fa36b}
+#reset{background:none;border:1px solid var(--line);border-radius:8px;padding:8px 12px;
+  color:var(--ink);cursor:pointer;font:inherit;font-size:.85rem}
+#reset:hover{background:var(--bg)}
+.messages{flex:1;overflow-y:auto;padding:20px;display:flex;flex-direction:column;gap:12px}
+.msg{max-width:80%;padding:10px 14px;border-radius:12px;line-height:1.5;
+  white-space:pre-wrap;word-wrap:break-word}
+.msg.user{align-self:flex-end;background:var(--user);color:var(--brand-ink);border-bottom-right-radius:4px}
+.msg.bot{align-self:flex-start;background:var(--bot);border-bottom-left-radius:4px}
+.msg.error{align-self:center;background:var(--err-bg);color:var(--err-ink);font-size:.9rem}
+.msg.typing{color:var(--muted);font-style:italic}
+.composer{display:flex;gap:10px;padding:14px 16px;border-top:1px solid var(--line)}
+.composer input{flex:1;padding:12px 14px;border:1px solid var(--line);border-radius:10px;font:inherit}
+.composer input:focus,button:focus-visible{outline:2px solid var(--brand);outline-offset:1px}
+#send{background:var(--brand);color:var(--brand-ink);border:0;border-radius:10px;
+  padding:0 20px;font:inherit;font-weight:600;cursor:pointer}
+#send:disabled{opacity:.6;cursor:not-allowed}
+@media (max-width:600px){body{align-items:stretch}.chat{height:100vh;border-radius:0;border:0}}
